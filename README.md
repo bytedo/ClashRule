@@ -10,6 +10,12 @@
 https://raw.githubusercontent.com/bytedo/ClashRule/main/DefaultConfig.ini
 ```
 
+模板内的 ruleset 一律指向本地镜像 `https://sub.wdao.de/ruleset/`（sg 上
+`scripts/sync-rulesets.sh` 每日抓取刷新，含 ACL4SSR / vendor/bm7 / MetaCubeX mrs），
+国内不再依赖 raw.githubusercontent。镜像不可用时，把对应 URL 换回
+`https://raw.githubusercontent.com/bytedo/ClashRule/main/Rule/...`（自有规则）或上游原地址即可。
+mihomo 原生（免转换）方案见 [bytedo/MihomoConfig](https://github.com/bytedo/MihomoConfig)。
+
 ruleset 顺序即规则匹配优先级：广告拦截 → AI → 媒体 → 游戏 → 大厂服务 → 国内媒体 → 全球直连 → 通用代理 → 漏网之鱼。
 
 ## 配置文件（按场景选一个）
@@ -83,6 +89,10 @@ node fix_rules.js --check   # 只检查不写回（CI 使用）
 
 ## 更新日志
 
+- 2026-12-01: ruleset 全面切本地镜像；新增 mihomo 原生方案
+  - 4 个 ini 的 34 个 ruleset URL 全部改为 `https://sub.wdao.de/ruleset/*`，转换不再依赖 raw.githubusercontent（转换服务与镜像同机，不引入新单点）
+  - 镜像新增 `meta/*.mrs`（MetaCubeX meta-rules-dat 每日构建的 24 个 mihomo 原生规则集）供 [bytedo/MihomoConfig](https://github.com/bytedo/MihomoConfig) 使用
+  - `fetch()` 加 0 字节守卫：上游返回空文件按失败处理
 - 2026-12-01: 规则源去依赖（blackmatrix7 归档应对）
   - 把 4 个配置里引用的 18 份 blackmatrix7 列表冻结到 `Rule/vendor/bm7/`（含 GPL-2.0 LICENSE），ini 改指本仓库，上游归档不再影响配置可用性
   - `fix_rules.js`：`VALID_PREFIXES` 增加 `IP-ASN`；`DOMAIN-SUFFIX` 允许单标签 TLD（`.microsoft/.office/.youtube` 等真实顶级域）

@@ -16,12 +16,13 @@ UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Ge
 mkdir -p "$SITE_DIR"
 
 fetch() { # $1=name  $2=url
-  local name="$1" url="$2"
-  if curl -s -m 60 -A "$UA" -L "$url" -o "$SITE_DIR/$name" -w "%{http_code}" | grep -q 200; then
-    local lines=$(wc -l < "$SITE_DIR/$name")
-    echo "✅ $name ($lines 行)"
+  local name="$1" url="$2" code
+  mkdir -p "$SITE_DIR/$(dirname "$name")"
+  code=$(curl -s -m 60 -A "$UA" -L "$url" -o "$SITE_DIR/$name" -w "%{http_code}")
+  if [ "$code" = "200" ] && [ -s "$SITE_DIR/$name" ]; then
+    echo "✅ $name ($(wc -c < "$SITE_DIR/$name") 字节)"
   else
-    echo "❌ $name 抓取失败"
+    echo "❌ $name 抓取失败 (http=$code)"
     rm -f "$SITE_DIR/$name"
   fi
 }
@@ -63,6 +64,27 @@ fetch lan.list           "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/mast
 fetch unban.list         "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/UnBan.list"
 fetch proxygfw.list      "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list"
 fetch antiip.yaml        "https://raw.githubusercontent.com/lwd-temp/anti-ip-attribution/main/generated/rule-provider.yaml"
+
+echo "== 2b. MetaCubeX mrs（mihomo 原生 rule-provider 用）=="
+META_BASE=https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta
+fetch_meta() { fetch "meta/$2.mrs" "$META_BASE/$1.mrs"; }
+for pair in \
+  geo-lite/geosite/openai:openai geo-lite/geosite/youtube:youtube \
+  geo-lite/geosite/netflix:netflix geo-lite/geosite/telegram:telegram \
+  geo-lite/geosite/microsoft:microsoft geo-lite/geosite/onedrive:onedrive \
+  geo-lite/geosite/bilibili:bilibili geo-lite/geosite/biliintl:biliintl \
+  geo-lite/geosite/google:google geo-lite/geosite/apple:apple \
+  geo-lite/geosite/github:github geo-lite/geosite/private:private \
+  geo-lite/geosite/cn:cn geo-lite/geosite/spotify:spotify \
+  geo-lite/geosite/tiktok:tiktok geo-lite/geosite/twitter:twitter \
+  geo-lite/geosite/proxy:proxy \
+  geo/geosite/anthropic:anthropic geo/geosite/category-ads:category-ads \
+  geo/geosite/category-ads-all:category-ads-all \
+  geo/geosite/category-ads-and-telemetry:category-ads-and-telemetry \
+  geo/geosite/category-ai-chat-!cn:category-ai-chat-!cn \
+  geo-lite/geoip/cn:cnip geo-lite/geoip/private:privateip ; do
+  fetch_meta "${pair%%:*}" "${pair##*:}"
+done
 
 echo "== 3. 机场订阅快照（直连不可达 → 中转）=="
 if [ -n "${MITCE_TOKEN:-}" ]; then
