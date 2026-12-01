@@ -1,6 +1,6 @@
 # 需要代理的其他 AI 服务
-# 更新时间: 2026-10-17
-# 规则数量: 144
+# 更新时间: 2026-12-01
+# 规则数量: 180
 
 # Google Gemini
 DOMAIN,yt3.ggpht.com
@@ -317,3 +317,113 @@ DOMAIN-SUFFIX,retellai.com
 
 # Fish Audio
 DOMAIN-SUFFIX,fish.audio
+
+# —— 2026-12 新增（海外 AI 服务，均已 DNS 核验）——
+
+# Manus（通用 Agent）
+DOMAIN-SUFFIX,manus.im
+
+# T3 Chat
+DOMAIN-SUFFIX,t3.chat
+
+# Warp（AI 终端）
+DOMAIN-SUFFIX,warp.dev
+
+# Blackbox AI
+DOMAIN-SUFFIX,blackbox.ai
+
+# Glean（企业 AI 搜索）
+DOMAIN-SUFFIX,glean.com
+
+# Harvey（法律 AI）
+DOMAIN-SUFFIX,harvey.ai
+
+# Sierra（客服 AI）
+DOMAIN-SUFFIX,sierra.ai
+
+# Decagon
+DOMAIN-SUFFIX,decagon.ai
+
+# Factory（编码 Agent）
+DOMAIN-SUFFIX,factory.ai
+
+# Magic（编码 AI）
+DOMAIN-SUFFIX,magic.dev
+
+# Poolside
+DOMAIN-SUFFIX,poolside.ai
+
+# Hebbia（文档 AI）
+DOMAIN-SUFFIX,hebbia.ai
+
+# Aleph Alpha
+DOMAIN-SUFFIX,aleph-alpha.com
+
+# MiniMax 国际版
+DOMAIN-SUFFIX,minimax.io
+
+# Sesame AI（语音）
+DOMAIN-SUFFIX,sesame.com
+
+# Hume AI（语音情绪）
+DOMAIN-SUFFIX,hume.ai
+
+# Cartesia（语音）
+DOMAIN-SUFFIX,cartesia.ai
+
+# Deepgram（语音识别）
+DOMAIN-SUFFIX,deepgram.com
+
+# AssemblyAI（语音识别）
+DOMAIN-SUFFIX,assemblyai.com
+
+# Inworld AI（游戏 NPC）
+DOMAIN-SUFFIX,inworld.ai
+
+# Boson AI（Higgs Audio）
+DOMAIN-SUFFIX,boson.ai
+
+# D-ID（数字人）
+DOMAIN-SUFFIX,d-id.com
+
+# Tavus（数字人视频）
+DOMAIN-SUFFIX,tavus.io
+
+# Lovart（设计 Agent）
+DOMAIN-SUFFIX,lovart.ai
+
+# Riffusion（音乐生成）
+DOMAIN-SUFFIX,riffusion.com
+
+# Exa（搜索 API）
+DOMAIN-SUFFIX,exa.ai
+
+# Tavily（搜索 API）
+DOMAIN-SUFFIX,tavily.com
+
+# Firecrawl（网页抓取 API）
+DOMAIN-SUFFIX,firecrawl.dev
+
+# E2B（Agent 沙箱）
+DOMAIN-SUFFIX,e2b.dev
+
+# Browserbase（浏览器 API）
+DOMAIN-SUFFIX,browserbase.com
+
+# Chutes AI（推理云）
+DOMAIN-SUFFIX,chutes.ai
+
+# Nebius AI Cloud
+DOMAIN-SUFFIX,nebius.com
+
+# Crusoe（GPU 云）
+DOMAIN-SUFFIX,crusoe.ai
+
+# CoreWeave（GPU 云）
+DOMAIN-SUFFIX,coreweave.com
+
+# Weights & Biases（训练平台）
+DOMAIN-SUFFIX,wandb.ai
+
+# LangSmith（LangChain 平台）
+DOMAIN-SUFFIX,langsmith.com

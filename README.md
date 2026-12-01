@@ -69,6 +69,13 @@ node fix_rules.js --check   # 只检查不写回（CI 使用）
 
 ## 更新日志
 
+- 2026-12-01: AI 规则扩充（144 → 180 条，新增 36 个海外 AI 服务，全部 DoH 核验存活）
+  - Agent / 助手：Manus、T3 Chat、Warp、Blackbox AI、Glean、Harvey、Sierra、Decagon、Factory、Magic、Poolside、Hebbia、Aleph Alpha、MiniMax 国际版
+  - 语音 / 音频：Sesame、Hume、Cartesia、Deepgram、AssemblyAI、Inworld、Boson（Higgs Audio）
+  - 图像 / 音乐：Lovart、Riffusion
+  - 数字人：D-ID、Tavus
+  - 搜索 / Agent 工具链：Exa、Tavily、Firecrawl、E2B、Browserbase
+  - 推理 / GPU 云 / 训练平台：Chutes、Nebius、Crusoe、CoreWeave、Weights & Biases、LangSmith
 - 2026-10-17: AI 规则补充 + 死链检测修复
   - AI.list 新增 43 个海外 AI 服务域名（Lovable/Replit/Devin/Sourcegraph/Tabnine/Continue/Zed、Runpod/Vast.ai/Lambda/Modal/Cerebras/SambaNova/AI21/Voyage/Baseten/Anyscale/DeepInfra、Kling 国际版/Higgsfield/Hedra/LTX Studio/Captions/Descript/Gamma/Playground/Magnific/Krea/OpenArt、Speechify/Resemble/Play.ht/Vapi/Bland/Retell/Fish Audio、Genspark/Phind/Abacus/Dust/LangChain/Napkin/Venice），101 → 144 条，全部经 DNS 核验
   - 修正死链检测脚本逻辑：DOMAIN-SUFFIX 基域（nflximg.net/tiktokcdn.com 等）apex 常无 A 记录，改用 SOA/NS 判定存活，消除媒体/AI CDN 基域的大量误报；DOMAIN 精确主机仍严格要求 A/AAAA 记录
