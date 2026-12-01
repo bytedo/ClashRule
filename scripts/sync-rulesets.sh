@@ -34,6 +34,17 @@ fetch proxymedia.list    "$CLASHRULE_GIT/Rule/ProxyMedia.list"
 fetch proxydomain.list   "$CLASHRULE_GIT/Rule/ProxyDomain.list"
 fetch fakeapp.list       "$CLASHRULE_GIT/Rule/FakeLocation/app.list"
 
+echo "== 1b. mihomo 原生配置模板（sub.wdao.de/native 端点用）=="
+MIHOMO_GIT=https://raw.githubusercontent.com/bytedo/MihomoConfig/main
+TPL=/opt/1panel/www/sites/sub.wdao.de/index/native-template.yaml
+code=$(curl -s -m 60 -A "$UA" -L "$MIHOMO_GIT/config/config.template.yaml" -o "$TPL" -w "%{http_code}")
+if [ "$code" = "200" ] && [ -s "$TPL" ]; then
+  echo "✅ native-template.yaml ($(wc -c < "$TPL") 字节)"
+else
+  echo "❌ native-template.yaml 抓取失败 (http=$code)"
+  rm -f "$TPL"
+fi
+
 echo "== 2. 规则集镜像（自有 vendor/bm7 + ACL4SSR + lwd-temp）=="
 fetch banad.list         "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanAD.list"
 fetch banprogramad.list  "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanProgramAD.list"
