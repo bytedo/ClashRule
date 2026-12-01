@@ -24,12 +24,18 @@ import dns from "dns/promises";
 const ROOT = "Rule";
 const CONCURRENCY = 30;
 const TIMEOUT_MS = 6000;
+// vendor/ 是冻结的上游快照（blackmatrix7 归档镜像），不参与死链巡检，
+// 否则会因上游历史遗留域名产出大量噪音 issue
+const SKIP_DIRS = new Set(["vendor"]);
 
 async function walk(dir) {
   const files = [];
   for (const e of await fs.readdir(dir, { withFileTypes: true })) {
     const full = path.join(dir, e.name);
-    if (e.isDirectory()) files.push(...await walk(full));
+    if (e.isDirectory()) {
+      if (SKIP_DIRS.has(e.name)) continue;
+      files.push(...await walk(full));
+    }
     else if (e.name.endsWith(".list")) files.push(full);
   }
   return files;

@@ -24,6 +24,7 @@ const VALID_PREFIXES = [
     "DOMAIN-KEYWORD",
     "IP-CIDR",
     "IP-CIDR6",
+    "IP-ASN",
     "URL-REGEX",
     "USER-AGENT",
     "PROCESS-NAME",
@@ -59,8 +60,13 @@ function checkListLine(line) {
     if (prefix.startsWith("DOMAIN") || prefix === "URL-REGEX" || prefix === "USER-AGENT" || prefix === "PROCESS-NAME") {
         const rest = t.slice(prefix.length + 1).trim();
         if (!rest) return `缺少参数: ${line}`;
-        if (prefix === "DOMAIN" || prefix === "DOMAIN-SUFFIX") {
+        if (prefix === "DOMAIN") {
             if (!/^[a-zA-Z0-9.*-]+(\.[a-zA-Z0-9.*-]+)+$/.test(rest)) {
+                return `域名格式可疑: ${line}`;
+            }
+        } else if (prefix === "DOMAIN-SUFFIX") {
+            // 允许单标签 TLD 后缀（.microsoft / .office / .youtube 等真实顶级域），其余仍需带点
+            if (!/^[a-zA-Z0-9*-]+(\.[a-zA-Z0-9*-]+)*$/.test(rest)) {
                 return `域名格式可疑: ${line}`;
             }
         }

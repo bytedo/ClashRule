@@ -40,8 +40,9 @@ ruleset 顺序即规则匹配优先级：广告拦截 → AI → 媒体 → 游�
 │   ├── Direct.list             # 直连域名与 IP 段
 │   ├── ProxyDomain.list        # 强制代理的社区/论坛
 │   ├── ProxyMedia.list         # 国外流媒体（Netflix/Disney+/Spotify 等）
-│   └── FakeLocation/
-│       └── app.list            # 国内 App 反 IP 归属（Fake IP 直连）
+│   ├── FakeLocation/
+│   │   └── app.list            # 国内 App 反 IP 归属（Fake IP 直连）
+│   └── vendor/bm7/             # blackmatrix7 归档快照（OpenAI/YouTube/Netflix/Steam 等 18 份，自维护）
 ```
 
 ## 自动化（GitHub Actions）
@@ -56,6 +57,19 @@ ruleset 顺序即规则匹配优先级：广告拦截 → AI → 媒体 → 游�
 
 自动化全部走 issue / PR 模式，不需要额外配置 token。
 
+## 规则来源
+
+| 来源 | 状态 | 用途 |
+|---|---|---|
+| 本仓库 `Rule/` | 自维护 | AI 分流、媒体/代理域名、国内 App 反 IP 归属 |
+| `Rule/vendor/bm7/` | 自维护（2026-12 冻结） | blackmatrix7 归档后的 18 份应用级列表 |
+| [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) | 活跃 | 广告拦截、应用净化、直连、GFW 列表 |
+| [lwd-temp/anti-ip-attribution](https://github.com/lwd-temp/anti-ip-attribution) | 活跃 | 国内媒体反 IP 归属 |
+
+`blackmatrix7/ios_rule_script` 已于 2026-10 归档，本项目把仍在用的 18 份列表冻结到
+`Rule/vendor/bm7/` 并改为自维护；上游数据另有 [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)
+每日构建 geosite/geoip（数据源自 blackmatrix7 + v2fly 社区库），可作 mihomo 原生规则源。
+
 ## 维护规则
 
 添加/修改规则后，运行修复脚本（自动去重、清理被 SUFFIX 覆盖的冗余 DOMAIN、块内排序、更新规则数量）:
@@ -69,6 +83,11 @@ node fix_rules.js --check   # 只检查不写回（CI 使用）
 
 ## 更新日志
 
+- 2026-12-01: 规则源去依赖（blackmatrix7 归档应对）
+  - 把 4 个配置里引用的 18 份 blackmatrix7 列表冻结到 `Rule/vendor/bm7/`（含 GPL-2.0 LICENSE），ini 改指本仓库，上游归档不再影响配置可用性
+  - `fix_rules.js`：`VALID_PREFIXES` 增加 `IP-ASN`；`DOMAIN-SUFFIX` 允许单标签 TLD（`.microsoft/.office/.youtube` 等真实顶级域）
+  - `check-domains.js`：跳过 `Rule/vendor/`，避免上游历史域名产生死链噪音
+  - `sync-rulesets.sh`：镜像的 bm7 来源改为抓本仓库 vendor 路径
 - 2026-12-01: AI 规则扩充（144 → 180 条，新增 36 个海外 AI 服务，全部 DoH 核验存活）
   - Agent / 助手：Manus、T3 Chat、Warp、Blackbox AI、Glean、Harvey、Sierra、Decagon、Factory、Magic、Poolside、Hebbia、Aleph Alpha、MiniMax 国际版
   - 语音 / 音频：Sesame、Hume、Cartesia、Deepgram、AssemblyAI、Inworld、Boson（Higgs Audio）
@@ -91,5 +110,5 @@ node fix_rules.js --check   # 只检查不写回（CI 使用）
 ## 致谢
 
 - https://github.com/ACL4SSR/ACL4SSR
-- https://github.com/blackmatrix7/ios_rule_script
+- https://github.com/blackmatrix7/ios_rule_script （已归档；`Rule/vendor/bm7/` 为其快照，GPL-2.0）
 - https://github.com/lwd-temp/anti-ip-attribution
