@@ -1,10 +1,19 @@
 # 代理Domain 
-# 更新时间: 2025-11-19
-# 规则数量: 4
-
+# 更新时间: 2026-12-03
+# 规则数量: 12
+# 说明: 这里的域名强制走「🚀 节点选择」，且在 mihomo 规则里排在大厂分类之前（geosite microsoft 里含 github.com，不提前会先命中）
 
 DOMAIN-SUFFIX,hostloc.com
 DOMAIN-SUFFIX,nodeseek.com
 DOMAIN-SUFFIX,linux.do
 DOMAIN-SUFFIX,jike.info
 
+# GitHub（github.com 后缀同时覆盖 api./gist./codeload./objects. 等子域）
+DOMAIN-SUFFIX,github.com
+DOMAIN-SUFFIX,github.io
+DOMAIN-SUFFIX,github.blog
+DOMAIN-SUFFIX,githubassets.com
+DOMAIN-SUFFIX,githubusercontent.com
+DOMAIN-SUFFIX,githubcopilot.com
+DOMAIN-SUFFIX,ghcr.io
+DOMAIN-SUFFIX,gitlab.com
